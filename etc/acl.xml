@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--/**
+    * Most Viewed Module
+    *
+    * @category    QaisarSatti
+    * @package     QaisarSatti_MostViewed
+    * @author      Muhammad Qaisar Satti
+    * @Email       qaisarssatti@gmail.com
+    *
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="QaisarSatti_MostViewed::qaisarsattiextensions" title="Qaisar Satti Extensions">
+                    <resource id="QaisarSatti_MostViewed::mostviewedparent" title="Most Viewed" sortOrder="72">
+                        <resource id="QaisarSatti_MostViewed::mostviewedchild" title="Configuration" sortOrder="0"/>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="QaisarSatti_MostViewed::config" title="Best Seller configuration" sortOrder="100" />
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

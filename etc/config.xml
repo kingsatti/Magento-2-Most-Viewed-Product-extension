@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--/**
+    * Most Viewed Module
+    *
+    * @category    QaisarSatti
+    * @package     QaisarSatti_MostViewed
+    * @author      Muhammad Qaisar Satti
+    * @Email       qaisarssatti@gmail.com
+    *
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <qaisarsatti_mostviewed>
+        	<general>
+        		<enabled>1</enabled>
+                <home_title>Most Viewed</home_title>
+                <home_product_show>5</home_product_show>
+        	</general>
+        </qaisarsatti_mostviewed>
+    </default>
+</config>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--/**
+    * Most Viewed Module
+    *
+    * @category    QaisarSatti
+    * @package     QaisarSatti_MostViewed
+    * @author      Muhammad Qaisar Satti
+    * @Email       qaisarssatti@gmail.com
+    *
+    */  -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+    	<update id="QaisarSatti_Extensions::qaisarsattiextensions" title="Qaisar Satti Extensions" module="Magento_Backend" sortOrder="77" resource="QaisarSatti_Extensions::qaisarsattiextensions"/>
+        <add id="QaisarSatti_MostViewed::mostviewedparent" title="Most Viewed" module="QaisarSatti_MostViewed" sortOrder="72"  parent="QaisarSatti_Extensions::qaisarsattiextensions" resource="QaisarSatti_MostViewed::mostviewedparent" />
+        <add id="QaisarSatti_MostViewed::mostviewedchild" title="Configuration" module="QaisarSatti_MostViewed" sortOrder="0" parent="QaisarSatti_MostViewed::mostviewedparent" action="adminhtml/system_config/edit/section/qaisarsatti_mostviewed" resource="QaisarSatti_MostViewed::mostviewedchild"/>
+    </menu>
+</config>
