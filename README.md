@@ -14,3 +14,18 @@ bin/magento module:enable QaisarSatti_MostViewed
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
+
+## Turn on Magento reports
+
+Magento only counts product views when reports are on. Go to **Stores > Configuration > General > Reports > General Options** and set **Enable Reports** to **Yes**. The block stays empty until customers have viewed some products.
+
+## Changelog
+
+**1.0.1**
+- Products are now ranked by views, most viewed first.
+- Product names link to the product page.
+- Only shows products assigned to the current store.
+- Tested on Magento 2.4.9 (Mage-OS 4.1) with PHP 8.3.
+
+**1.0.0**
+- First release.

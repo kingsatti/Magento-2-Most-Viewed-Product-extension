@@ -16,9 +16,15 @@ class MostViewed extends \Magento\Framework\View\Element\Template
     protected $_coreRegistry = null;
     protected $_collectionFactory;
     protected $_productsFactory;
+    protected $helper;
+    protected $_reviewFactory;
+    protected $_imageBuilder;
+    protected $productStatus;
+    protected $productVisibility;
+    private $mostViewed;
 
     public function __construct(
-        \Magento\Backend\Block\Template\Context $context,
+        \Magento\Framework\View\Element\Template\Context $context,
         \Magento\Framework\Registry $registry,
         \QaisarSatti\MostViewed\Helper\Data $helper,
         \Magento\Reports\Model\ResourceModel\Product\CollectionFactory $productsFactory,
@@ -43,29 +49,34 @@ class MostViewed extends \Magento\Framework\View\Element\Template
 
 
 
-    public function getBestSellerData(){
-
-        $page=($this->getRequest()->getParam('p'))? $this->getRequest()->getParam('p') : 1;
-
-        $pageSize=$this->helper->getNoProductShown();
-        $currentStoreId = $this->_storeManager->getStore()->getId();
-
-        $collection = $this->_productsFactory->create()
-            ->addAttributeToSelect(
-                '*'
-            )->addViewsCount()->setStoreId(
-                $currentStoreId
-            )->addStoreFilter(
-                $currentStoreId
-            );
-        $mostViewed = $collection->getColumnValues('entity_id');
-        if (empty($mostViewed)) {
-            return $mostViewed;
+    /**
+     * Visible, enabled products of this store, most viewed first.
+     * Needs Stores > Configuration > General > Reports > Enable Reports = Yes.
+     */
+    public function getBestSellerData()
+    {
+        if ($this->mostViewed !== null) {
+            return $this->mostViewed;
         }
-        $newCollection = $this->_productsFactory->create()->addAttributeToSelect('*')->addFieldToFilter('entity_id',array('in',$mostViewed));
-        $newCollection->addAttributeToFilter('status', ['in' => $this->productStatus->getVisibleStatusIds()]);
-        $newCollection->setVisibility($this->productVisibility->getVisibleInSiteIds())->setPageSize($pageSize)->setCurPage($page);
-        return $newCollection;
+        $currentStoreId = $this->_storeManager->getStore()->getId();
+        // addViewsCount() sorts by views, most first.
+        $ids = array_map('intval', $this->_productsFactory->create()
+            ->addViewsCount()
+            ->setStoreId($currentStoreId)
+            ->addStoreFilter($currentStoreId)
+            ->getColumnValues('entity_id'));
+        if (empty($ids)) {
+            return $this->mostViewed = [];
+        }
+        $collection = $this->_productsFactory->create()
+            ->addAttributeToSelect('*')
+            ->addAttributeToFilter('entity_id', ['in' => $ids])
+            ->addAttributeToFilter('status', ['in' => $this->productStatus->getVisibleStatusIds()])
+            ->addStoreFilter($currentStoreId)
+            ->setVisibility($this->productVisibility->getVisibleInSiteIds());
+        // Keep the views ranking; $ids are integers.
+        $collection->getSelect()->order(new \Magento\Framework\DB\Sql\Expression('FIELD(e.entity_id, ' . implode(',', $ids) . ')'));
+        return $this->mostViewed = $collection->setPageSize(max(1, (int) $this->helper->getNoProductShown()))->setCurPage(1);
     }
     public function getRatingSummary($product)
     {
