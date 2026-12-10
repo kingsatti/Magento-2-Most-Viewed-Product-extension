@@ -21,6 +21,9 @@ Magento only counts product views when reports are on. Go to **Stores > Configur
 
 ## Changelog
 
+**1.0.2**
+- Settings tab is now named "Qaisar Satti Extensions" (current Magento showed raw HTML).
+
 **1.0.1**
 - Products are now ranked by views, most viewed first.
 - Product names link to the product page.
