@@ -21,6 +21,9 @@ Magento only counts product views when reports are on. Go to **Stores > Configur
 
 ## Changelog
 
+**1.0.3**
+- License changed to MIT (was OSL-3.0 and AFL-3.0). Added a LICENSE file.
+
 **1.0.2**
 - Settings tab is now named "Qaisar Satti Extensions" (current Magento showed raw HTML).
 
